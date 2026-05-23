@@ -1,0 +1,32 @@
+# SPA fallback .htaccess
+# Place a copy of this file alongside index.html (rename to ".htaccess")
+# in whatever cPanel folder hosts the frontend:
+#   public_html/         (app at https://domain/)
+#   public_html/kms/     (app at https://domain/kms/)
+#   public_html/anything (app at https://domain/anything/)
+#
+# Works in ANY folder — no RewriteBase needed.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1) Existing files / directories are served as-is
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # 2) Anything under api/ or uploads/ stays in those subdirs
+  #    (their own .htaccess handles them)
+  RewriteRule ^api/ - [L]
+  RewriteRule ^uploads/ - [L]
+
+  # 3) Everything else → index.html (SPA fallback)
+  RewriteRule . index.html [L]
+</IfModule>
+
+# Standard hardening
+Options -Indexes
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "no-referrer-when-downgrade"
+</IfModule>

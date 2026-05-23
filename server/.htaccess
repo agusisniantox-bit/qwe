@@ -1,0 +1,34 @@
+# Apache mod_rewrite — route all requests through index.php (pretty URLs).
+# No RewriteBase is set so this file works whether the app sits at
+# public_html/api/, public_html/kms/api/, public_html/knowledge/api/, etc.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Allow access to existing files/directories (e.g. uploaded thumbnails if served from here)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Forward everything else to index.php (relative path — no RewriteBase needed)
+  RewriteRule ^ index.php [QSA,L]
+</IfModule>
+
+# Disable directory listing
+Options -Indexes
+
+# CORS for same-origin (frontend at /, api at /api). For cross-origin, configure
+# 'allow_origins' in config.php and let PHP set Access-Control-Allow-Origin per request.
+
+# Block direct access to sensitive files
+<FilesMatch "^(config\.php|config\.example\.php|schema\.sql|\.env|composer\.(json|lock))$">
+  Require all denied
+</FilesMatch>
+
+# PHP execution should still work for index.php and other PHP files in this api/ dir.
+
+# Security headers (will not break anything; safe defaults)
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "no-referrer-when-downgrade"
+</IfModule>
