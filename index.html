@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      <base> makes every relative URL (assets, fetch, etc.) resolve against the
+      directory containing index.html, regardless of the SPA route shown in the
+      URL bar. This lets the same build run from any cPanel folder:
+      public_html/, public_html/kms/, public_html/knowledge/, ...
+      Detected at runtime so no rebuild is needed when moving folders.
+    -->
+    <script>
+      (function () {
+        try {
+          var path = window.location.pathname || '/';
+          // Strip the trailing file segment (anything after the last '/')
+          var dir = path.replace(/[^\/]*$/, '');
+          if (!dir.endsWith('/')) dir += '/';
+          var b = document.createElement('base');
+          b.setAttribute('href', dir);
+          document.head.appendChild(b);
+        } catch (e) { /* noop */ }
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KMS BPSDMD SULUT - Knowledge Management System</title>
+    <meta name="description" content="KMS BPSDMD SULUT - Platform Knowledge Management System Badan Pengembangan Sumber Daya Manusia Daerah Sulawesi Utara" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

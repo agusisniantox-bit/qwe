@@ -1,0 +1,24 @@
+# Block PHP / script execution inside uploads folder (defense in depth)
+<FilesMatch "\.(php|phtml|phar|pl|py|jsp|asp|aspx|sh|cgi)$">
+  Require all denied
+</FilesMatch>
+
+# Force download for risky types instead of inline execution
+<FilesMatch "\.(html|htm|svg)$">
+  Header set Content-Disposition "attachment"
+  Header set X-Content-Type-Options "nosniff"
+</FilesMatch>
+
+Options -Indexes -ExecCGI
+AddType text/plain .php .phtml .phar .pl .py .jsp .sh .cgi
+
+# Disable any handler that could execute scripts
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+  php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+  php_flag engine off
+</IfModule>
